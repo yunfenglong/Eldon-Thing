@@ -6,7 +6,7 @@ public class InheritreeSeed extends Seed {
     }
 
     @Override
-    public PlantableGround getPlant() {
+    public Plantable getPlant() {
         return new InheritreeGround();
     }
 }
