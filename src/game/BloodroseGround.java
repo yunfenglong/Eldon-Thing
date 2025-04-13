@@ -15,7 +15,7 @@ public class BloodroseGround extends Ground implements Plantable {
     public void onPlanted(Location location) {
         Actor actor = location.getActor();
 
-        if (actor != null && actor.hasCapability(GroundCapability.PLAYER) &&
+        if (actor != null && actor.hasCapability(Status.PLAYER) &&
             !hasSappedHealth) {
 
             actor.heal(5);

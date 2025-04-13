@@ -9,6 +9,6 @@ import edu.monash.fit2099.engine.positions.Ground;
 public class Soil extends Ground {
     public Soil() {
         super('.', "Soil");
-        this.addCapability(GroundCapability.PLANTABLE);
+        this.addCapability(Status.PLANTABLE);
     }
 }

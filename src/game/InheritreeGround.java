@@ -20,7 +20,7 @@ public class InheritreeGround extends Ground implements Plantable {
             for (Exit exit:location.getExits()) {
                 Location surroundingLocation = exit.getDestination();
 
-                if (surroundingLocation.getGround().hasCapability(GroundCapability.CURSED_GROUND)) {
+                if (surroundingLocation.getGround().hasCapability(Status.BLIGHT)) {
                     surroundingLocation.setGround(new Soil());
                 }
             }
