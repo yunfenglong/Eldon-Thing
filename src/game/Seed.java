@@ -16,7 +16,7 @@ public abstract class Seed extends Item {
         super(name, '*', true);
     }
 
-    public abstract PlantableGround getPlant(); // Returns the plant that this seed can grow into
+    public abstract Plantable getPlant(); // Returns the plant that this seed can grow into
 
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
