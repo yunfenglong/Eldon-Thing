@@ -7,7 +7,7 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 
-public class InheritreeGround extends Ground implements PlantableGround {
+public class InheritreeGround extends Ground implements Plantable {
     private boolean hasConvertedBlight = false;
 
     public InheritreeGround() {
