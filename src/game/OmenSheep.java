@@ -36,4 +36,11 @@ public class OmenSheep extends Actor {
 
         return new DoNothingAction();
     }
+
+    @Override
+    public ActionList allowableActions(Actor actor, String direction, GameMap map) {
+        ActionList actions = new ActionList();
+        actions.add(new AttackAction(this, direction));
+        return actions;
+    }
 }
