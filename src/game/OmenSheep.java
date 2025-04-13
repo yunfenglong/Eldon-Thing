@@ -22,19 +22,7 @@ public class OmenSheep extends Actor {
 
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-        List<Exit> exits = map.locationOf(this).getExits();
-        Random rand = new Random();
-
-        if (!exits.isEmpty()) {
-            Exit exit = exits.get(rand.nextInt(exits.size()));
-            Location destination = exit.getDestination();
-
-            if (destination.canActorEnter(this)) {
-                return new MoveActorAction(destination, exit.getName(), exit.getHotKey());
-            }
-        }
-
-        return new DoNothingAction();
+        return wanderBehaviour.getAction(this, map);
     }
 
     @Override
