@@ -13,6 +13,7 @@ public class OmenSheep extends Actor implements Rotting {
     public OmenSheep() {
         super("Omen Sheep", 'm', 75);
         this.addCapability(RottingCapability.CAN_ROT);
+        this.addCapability(Status.OMEN_SHEEP);
     }
 
     @Override

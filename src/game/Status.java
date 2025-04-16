@@ -10,4 +10,5 @@ public enum Status {
     BLIGHT,
     PLANTABLE,
     PLAYER,
+    OMEN_SHEEP
 }
