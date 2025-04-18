@@ -21,7 +21,7 @@ public abstract class Seed extends Item {
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
         ActionList actions = new ActionList();
-        if(map.locationOf(owner).getGround().hasCapability(GroundCapability.CURSED_GROUND)) {
+        if(map.locationOf(owner).getGround().hasCapability(Status.BLIGHT)) {
             actions.add(new PlantAction(this));
         }
 
