@@ -19,7 +19,8 @@ public class Application {
         World world = new World(new Display());
 
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Blight(),
-                new Wall(), new Floor(), new Soil());
+                new Wall(), new Floor(), new Soil(),
+                new InheritreeGround(), new BloodroseGround());
 
         List<String> map = Arrays.asList(
                 "xxxx...xxxxxxxxxxxxxxxxxxxxxxx........xx",
@@ -51,11 +52,18 @@ public class Application {
             }
         }
 
+        // Initialize Player with seeds
         Player player = new Player("Farmer", '@', 100);
+        player.addItemToInventory(new InheritreeSeed());
+        player.addItemToInventory(new BloodroseSeed());
         world.addPlayer(player, gameMap.at(23, 10));
 
         // game setup
-        gameMap.at(24, 11).addItem(new Talisman());
+//        gameMap.at(24, 11).addItem(new Talisman());
+
+        // Add NPCs
+        gameMap.at(20, 10).addActor(new SpiritGoat());
+        gameMap.at(22, 12).addActor(new OmenSheep());
 
         world.run();
     }
