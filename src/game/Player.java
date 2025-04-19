@@ -39,11 +39,7 @@ public class Player extends Actor {
 
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-        display.println(String.format("Health: %s/%s | Stamina: %s/%s",
-                this.getAttribute(BaseActorAttributes.HEALTH),
-                this.getAttributeMaximum(BaseActorAttributes.HEALTH),
-                this.getAttribute(BaseActorAttributes.STAMINA),
-                this.getAttributeMaximum(BaseActorAttributes.STAMINA)));
+        display.println(this.toString());
 
         if (lastAction.getNextAction() != null) return lastAction.getNextAction();
 
@@ -52,5 +48,32 @@ public class Player extends Actor {
         return menu.showMenu(this, display);
     }
 
+    @Override
+    public String toString() {
+        String fString = String.format("%s HP: %d/%d",
+                this.name,
+                this.getAttribute(BaseActorAttributes.HEALTH),
+                this.getAttributeMaximum(BaseActorAttributes.HEALTH));
 
+        if (this.hasAttribute(BaseActorAttributes.STAMINA)) {
+            fString += String.format(" | Stamina: %d/%d",
+                    this.getAttribute(BaseActorAttributes.STAMINA),
+                    this.getAttributeMaximum(BaseActorAttributes.STAMINA));
+        }
+
+        return fString;
+    }
+
+    @Override
+    public String unconscious(Actor actor, GameMap map) {
+        new Display().println(FancyMessage.YOU_DIED); // Print YOU DIED message
+        return super.unconscious(actor, map); // Call original logic (removes actor, returns message)
+    }
+
+    @Override
+    public String unconscious(GameMap map) {
+        new Display().println(FancyMessage.YOU_DIED); // Print YOU DIED message
+        return super.unconscious(map); // Call original logic (removes actor, returns message)
+    }
 }
+
