@@ -2,7 +2,7 @@ package game;
 
 public class BloodroseSeed extends Seed {
     public BloodroseSeed() {
-        super("Bloodrose Seed");
+        super("Bloodrose Seed", SeedType.BLOODROSE);
     }
 
     @Override
