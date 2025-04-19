@@ -17,11 +17,12 @@ public class AttackAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         Weapon weapon = actor.getIntrinsicWeapon();
+
+        if (weapon == null) return actor + " cannot attack.";
+
         String result = weapon.attack(actor, target, map);
 
-        if (!target.isConscious()) {
-            result += System.lineSeparator() + target.unconscious(actor, map);
-        }
+        if (!target.isConscious()) result += System.lineSeparator() + target.unconscious(actor, map);
 
         return result;
     }
