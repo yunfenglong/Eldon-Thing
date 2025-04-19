@@ -16,18 +16,28 @@ public class PlantAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         Location location = map.locationOf(actor);
-        Plantable plant = seed.getPlant();
 
-        location.setGround((Ground) plant);
-        plant.onPlanted(location);
+        // Double-check if the ground is Soil (although allowableActions should prevent this)
+        if (!(location.getGround().hasCapability(Status.PLANTABLE))) return actor + " cannot plant on " +
+                location.getGround() + ".";
 
         actor.removeItemFromInventory(seed);
 
-        return String.format("%s planted %s", actor, seed);
+        Plantable plant = seed.getPlant();
+
+        String returnString = plant.onPlanted(location);
+
+        if (!actor.isConscious()) return actor + " plants a " +
+                seed.getSeedType().toString().substring(8) + "." +
+                returnString + System.lineSeparator() + actor.unconscious(map);
+
+        location.setGround((Ground) plant);
+
+        return String.format("%s planted. %s", seed, returnString);
     }
 
     @Override
     public String menuDescription(Actor actor) {
-        return "Plant " + seed;
+        return String.format("%s: plants the %s", actor, seed);
     }
 }
