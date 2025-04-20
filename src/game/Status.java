@@ -8,9 +8,8 @@ package game;
 public enum Status {
     HOSTILE_TO_ENEMY,
     NON_HOSTILE_TO_ENEMY,
-    CAN_BE_ATTACK,
-    BLIGHT,
-    PLANTABLE,
     PLAYER,
-    OMEN_SHEEP
+    OMEN_SHEEP,
+    SPIRIT_GOAT,
+    TALISMAN,
 }

@@ -8,50 +8,80 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 
 public class CureAction extends Action {
-    private final TalismanItem talismanItem;
     private final Location targetLocation;
     private final CureType cureType;
+    private final String direction;
+    private final int staminaCost = 50;
 
-    public CureAction(TalismanItem talismanItem, Location targetLocation, CureType cureType) {
-        this.talismanItem = talismanItem;
+    public CureAction(Location targetLocation, CureType cureType, String direction) {
         this.targetLocation = targetLocation;
         this.cureType = cureType;
+        this.direction = direction;
     }
 
     @Override
     public String execute(Actor actor, GameMap map) {
-        if (actor.getAttribute(BaseActorAttributes.STAMINA) < 50) return "Not enough stamina to cure!";
+        return switch (cureType) {
+            case GROUND -> executeGroundCure(actor, map);
+            case ACTOR -> executeActorCure(actor, map);
+        };
+    }
 
-        actor.modifyAttribute(BaseActorAttributes.STAMINA, ActorAttributeOperations.DECREASE, 50);
-
-        switch (cureType) {
-            case GROUND:
-                talismanItem.cure(targetLocation);
-
-                return "Cured blighted ground!";
-
-                case ACTOR:
-                    Actor target = targetLocation.getActor();
-
-                    if (target != null && target.hasCapability(RottingCapability.CAN_ROT)) {
-                        Rotting rottingActor = (Rotting) target;
-                        rottingActor.resetRotTimer();
-
-                        if (target.hasCapability(Status.OMEN_SHEEP)) {
-                            targetLocation.getExits().forEach(exit -> {
-                                exit.getDestination().setGround(new InheritreeGround());
-                            });
-                        }
-                    }
-
-                    return "Cured" + target;
+    private String executeGroundCure(Actor actor, GameMap map) {
+        // Check if the target ground is actually Blight
+        // instanceof is acceptable here for Ground types as they don't use Status for identification
+        if (!(targetLocation.getGround().hasCapability(Ability.BLIGHT))) {
+            return "There is no blight to cure at " + direction + ".";
         }
 
-        return "";
+        // Check if actor has enough stamina
+        if (!actor.hasAttribute(BaseActorAttributes.STAMINA) || actor.getAttribute(BaseActorAttributes.STAMINA) < staminaCost) {
+            return actor + " does not have enough stamina to cure the blight (needs " + staminaCost + ").";
+        }
+
+        // Deduct stamina
+        actor.modifyAttribute(BaseActorAttributes.STAMINA, ActorAttributeOperations.DECREASE, staminaCost);
+
+        // Change Blight to Soil
+        targetLocation.setGround(new Soil());
+
+        return actor + " uses the Talisman to cure the blight at " + direction + " (cost " + staminaCost + " stamina).";
+    }
+
+    private String executeActorCure(Actor actor, GameMap map) {
+        // Get the actor at the target location
+        Actor targetActor = map.getActorAt(targetLocation);
+
+        // Check if there is an actor at the location
+        if (targetActor == null) return "There is no one to cure at " + direction + ".";
+
+        String result = actor + " uses the Talisman on " + targetActor + " at " + direction + ".";
+
+        // No stamina cost specified for curing actors
+
+        // Check actor type using capabilities and perform action
+        if (targetActor.hasCapability(Status.SPIRIT_GOAT)) {
+            // Safely cast after confirming type via capability
+            ((SpiritGoat) targetActor).resetRotTimer();
+            // The resetTimer method prints its own feedback message.
+        } else if (targetActor.hasCapability(Status.OMEN_SHEEP)) {
+            // Safely cast after confirming type via capability
+            ((OmenSheep) targetActor).growInheritrees(targetLocation, map);
+            // The growInheritrees method prints its own feedback message.
+        } else {
+            // If the actor at the location is not a Goat or Sheep
+            result = "The Talisman has no effect on " + targetActor + ".";
+        }
+
+        return result;
     }
 
     @Override
     public String menuDescription(Actor actor) {
-        return String.format("Cure %s by %s", cureType.name(), actor);
+        return switch (cureType) {
+            case GROUND -> actor + " uses Talisman on Blight to the " + direction +
+                    " (cost " + staminaCost + " stamina)";
+            case ACTOR -> actor + " uses Talisman on creature to the " + direction;
+        };
     }
 }
