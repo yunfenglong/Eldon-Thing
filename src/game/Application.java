@@ -19,8 +19,8 @@ public class Application {
         World world = new World(new Display());
 
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Blight(),
-                new Wall(), new Floor(), new Soil(),
-                new InheritreeGround(), new BloodroseGround());
+                new Wall(), new Floor(), new Soil()
+                );
 
         List<String> map = Arrays.asList(
                 "xxxx...xxxxxxxxxxxxxxxxxxxxxxx........xx",
@@ -64,6 +64,7 @@ public class Application {
         // Add NPCs
         gameMap.at(20, 10).addActor(new SpiritGoat());
         gameMap.at(22, 12).addActor(new OmenSheep());
+        gameMap.at(23, 11).addItem(new Talisman());
 
         world.run();
     }
