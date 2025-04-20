@@ -1,6 +1,6 @@
 package game;
 
-public interface Rotting {
+public interface Rotable {
     void reduceRotTimer();
     int getRotTimer();
     void resetRotTimer();

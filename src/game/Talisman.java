@@ -9,5 +9,7 @@ import edu.monash.fit2099.engine.items.Item;
 public class Talisman extends Item {
     public Talisman() {
         super("Talisman", 'o', true);
+
+        this.addCapability(Status.TALISMAN);
     }
 }
