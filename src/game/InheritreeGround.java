@@ -20,7 +20,7 @@ public class InheritreeGround extends Ground implements Plantable {
         for (Exit exit : location.getExits()) {
             Location targetLocation = exit.getDestination();
             // Check if the ground at the target location is Blight
-            if (targetLocation.getGround().hasCapability(Status.BLIGHT)) {
+            if (targetLocation.getGround().hasCapability(Ability.BLIGHT)) {
                 // Convert Blight to Soil
                 targetLocation.setGround(new Soil());
                 convertedCount++;
@@ -43,7 +43,8 @@ public class InheritreeGround extends Ground implements Plantable {
                 targetActor.heal(5);
                 // Restore Stamina by 5 (if the actor has stamina)
                 if (targetActor.hasAttribute(BaseActorAttributes.STAMINA)) {
-                    targetActor.modifyAttribute(BaseActorAttributes.STAMINA, ActorAttributeOperations.INCREASE, 5);
+                    targetActor.modifyAttribute(BaseActorAttributes.STAMINA,
+                            ActorAttributeOperations.INCREASE, 5);
                 }
             }
         }

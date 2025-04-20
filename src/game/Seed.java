@@ -2,7 +2,7 @@ package game;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.items.DropAction;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 
@@ -25,7 +25,10 @@ public abstract class Seed extends Item {
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
         ActionList actions = new ActionList();
-        if(map.locationOf(owner).getGround().hasCapability(Status.PLANTABLE)) {
+
+        if (!owner.hasAttribute(BaseActorAttributes.STAMINA)) return actions;
+
+        if(map.locationOf(owner).getGround().hasCapability(Ability.PLANTABLE)) {
             actions.add(new PlantAction(this));
         }
 

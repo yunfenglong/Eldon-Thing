@@ -18,6 +18,9 @@ public class BloodroseGround extends Ground implements Plantable {
 
         actor.hurt(5);
 
+        if (!actor.isConscious()) return String.format("%s is unconscious and cannot plant. %s%s", actor,
+                System.lineSeparator(), actor.unconscious(location.map()));
+
         return "The Bloodrose saps 5 HP from " + actor + ".";
     }
 

@@ -9,6 +9,6 @@ import edu.monash.fit2099.engine.positions.Ground;
 public class Blight extends Ground {
     public Blight() {
         super('x', "Blight");
-        this.addCapability(Status.BLIGHT);
+        this.addCapability(Ability.BLIGHT);
     }
 }
