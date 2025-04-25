@@ -11,7 +11,7 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Menu;
 import edu.monash.fit2099.engine.positions.Location;
-import game.*;
+import game.FancyMessage;
 import game.farm.Ability;
 import game.farm.BareFist;
 import game.farm.CureType;
@@ -63,7 +63,7 @@ public class Player extends Actor {
             for (Exit exit : here.getExits()) {
                 Location destination = exit.getDestination();
                 // Target: Blight
-                if (destination.getGround().hasCapability(Ability.BLIGHT)) { // instanceof OK for Ground
+                if (destination.getGround().hasCapability(Ability.BLIGHT)) {
                     // Add CureAction for GROUND, passing the location
                     actions.add(new CureAction(destination, CureType.GROUND, exit.getName()));
                 }
