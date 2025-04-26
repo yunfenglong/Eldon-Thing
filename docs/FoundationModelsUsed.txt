@@ -1,0 +1,3 @@
+Github Copilot ->
+With the use of Github Copilot to generate partial class and method level documentation in this project.
+Most of the comments have been altered to fit the requirement for this assignment.
