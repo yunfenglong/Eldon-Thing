@@ -11,13 +11,52 @@ import game.farm.Ability;
 import game.mars.items.Seed;
 import game.mars.grounds.seeds.SeedType;
 
+/**
+ * An action that allows an Actor to plant seeds in plantable ground locations.
+ * Handles stamina costs, seed type-specific logic, and converts seeds into planted entities.
+ *
+ * <p>Planting process:
+ * <ol>
+ *   <li>Verifies ground is plantable using {@link Ability#PLANTABLE}
+ *   <li>Checks and deducts stamina based on seed type
+ *   <li>Converts seed into a {@link Plantable} ground entity
+ *   <li>Triggers initial planting effects
+ * </ol>
+ *
+ * @see Seed
+ * @see SeedType
+ * @see Plantable
+ *
+ * @author Yunfeng Long
+ */
 public class PlantAction extends Action {
+    /** The seed to be planted */
     private final Seed seed;
 
+    /**
+     * Constructs a PlantAction with the specified seed.
+     *
+     * @param seed The seed item to plant, must be in the actor's inventory
+     */
     public PlantAction(Seed seed) {
         this.seed = seed;
     }
 
+    /**
+     * Executes the planting process with the following steps:
+     * <li>Validates planting location has {@link Ability#PLANTABLE}
+     * <li>Checks actor has sufficient stamina (25 for INHERITREE, 75 for BLOODROSE)
+     * <li>Deducts stamina cost
+     * <li>Removes seed from inventory
+     * <li>Initializes plant effects via {@link Plantable#onPlanted(Location)}
+     * <li>Converts seed to ground entity
+     *
+     * @param actor The Actor performing the planting
+     * @param map The GameMap containing the Actor
+     * @return String describing planting outcome, including:
+     *              - Success message with plant effects
+     *              - Error messages for invalid ground or insufficient stamina
+     */
     @Override
     public String execute(Actor actor, GameMap map) {
         Location location = map.locationOf(actor);
@@ -52,6 +91,12 @@ public class PlantAction extends Action {
         return String.format("%s planted. %s", seed, returnString);
     }
 
+    /**
+     * Generates menu description of the planting action.
+     *
+     * @param actor The Actor performing the action
+     * @return Formatted string in the pattern: "Actor plants the Seed"
+     */
     @Override
     public String menuDescription(Actor actor) {
         return String.format("%s plants the %s", actor, seed);

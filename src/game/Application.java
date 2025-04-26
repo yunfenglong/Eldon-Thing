@@ -20,7 +20,9 @@ import game.mars.items.Talisman;
 
 /**
  * The main class to setup and run the game.
+ *
  * @author Adrian Kristanto
+ * @author Yunfeng Long
  */
 public class Application {
 

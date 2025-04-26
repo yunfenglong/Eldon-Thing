@@ -13,18 +13,51 @@ import game.mars.grounds.Soil;
 import game.mars.actors.OmenSheep;
 import game.mars.actors.SpiritGoat;
 
+/**
+ * An action that allows curing of either blighted ground or specific cursed actors using a Talisman.
+ * The action has different behaviors depending on the {@link CureType} specified.
+ *
+ * <p>Features:
+ *   Ground curing converts blighted terrain back to Soil at a stamina cost
+ *   Actor curing provides special effects for Spirit Goats and Omen Sheep
+ *   Different menu descriptions and execution paths for each cure type
+ * </p>
+ *
+ * @see CureType
+ * @see Soil
+ * @see SpiritGoat
+ * @see OmenSheep
+ *
+ * @author Yunfeng Long
+ */
 public class CureAction extends Action {
     private final Location targetLocation;
     private final CureType cureType;
     private final String direction;
     private final int staminaCost = 50;
 
+    /**
+     * Constructs a CureAction with specified parameters.
+     *
+     * @param targetLocation The location to apply the cure
+     * @param cureType The type of cure to perform (GROUND or ACTOR)
+     * @param direction Compass direction of the target (e.g., "north")
+     */
     public CureAction(Location targetLocation, CureType cureType, String direction) {
         this.targetLocation = targetLocation;
         this.cureType = cureType;
         this.direction = direction;
     }
 
+    /**
+     * Executes the cure action based on the specified cure type.
+     *
+     * @param actor The Actor performing the cure
+     * @param map The GameMap containing the Actors
+     * @return Result description of the cure attempt
+     *
+     * @throws NullPointerException if required game elements are missing
+     */
     @Override
     public String execute(Actor actor, GameMap map) {
         return switch (cureType) {
@@ -33,6 +66,13 @@ public class CureAction extends Action {
         };
     }
 
+    /**
+     * Handles ground curing logic.
+     *
+     * @param actor The curing Actor
+     * @param map The GameMap context
+     * @return Result of ground cure attempt
+     */
     private String executeGroundCure(Actor actor, GameMap map) {
         // Check if the target ground is actually Blight
         // instanceof is acceptable here for Ground types as they don't use Status for identification
@@ -54,6 +94,13 @@ public class CureAction extends Action {
         return actor + " uses the Talisman to cure the blight at " + direction + " (cost " + staminaCost + " stamina).";
     }
 
+    /**
+     * Handles actor curing logic for specific cursed creatures.
+     *
+     * @param actor The curing Actor
+     * @param map The GameMap context
+     * @return Result of actor cure attempt
+     */
     private String executeActorCure(Actor actor, GameMap map) {
         // Get the actor at the target location
         Actor targetActor = map.getActorAt(targetLocation);
@@ -82,6 +129,12 @@ public class CureAction extends Action {
         return result;
     }
 
+    /**
+     * Generates menu description based on cure type.
+     *
+     * @param actor The Actor performing the action
+     * @return Formatted menu entry describing the cure action
+     */
     @Override
     public String menuDescription(Actor actor) {
         return switch (cureType) {
